@@ -1,45 +1,72 @@
+import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
-function Hero({ stats, badges }) {
+function Hero({ videoUrl }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        video.play().catch((error) => {
+          console.error('Não foi possível iniciar o vídeo do ConverteAí.', error);
+        });
+      } else {
+        video.pause();
+      }
+    }, { threshold: 0.25 });
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, []);
+
   return (
     <section className="hero">
-      <div className="hero-blob b1" />
-      <div className="hero-blob b2" />
-      <div className="container">
-        <div className="hero-text">
+      <div className="hero-media">
+        {videoUrl ? (
+          <video
+            ref={videoRef}
+            className="hero-video-frame"
+            aria-label="Vídeo de apresentação do ConverteAí"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+          >
+            <source src={videoUrl} type="video/mp4" />
+            Seu navegador não consegue reproduzir este vídeo.
+          </video>
+        ) : (
+          <div className="hero-video-placeholder" aria-hidden="true" />
+        )}
+      </div>
+      <div className="hero-container">
+        <div className="hero-copy">
+          <span className="hero-kicker">ConverteAí · cuidado em movimento</span>
           <h1>
-            Cada tampinha fecha <span>um elo</span> de solidariedade
+            Quando a gente se une, o cuidado chega mais longe.
           </h1>
           <p>
-            Coletamos tampinhas, garrafas PET, latinhas e lacres para transformar resíduo em renda, e renda em ação social para quem precisa. Faz parte da corrente com a gente.
+            O ConverteAí conecta pessoas, ideias e iniciativas para transformar vontade de ajudar em presença e apoio na comunidade.
           </p>
           <div className="hero-cta">
             <a href="#participe" className="btn btn-primary">
-              Quero doar ou ser voluntário
+              Quero fazer parte
             </a>
-            <a href="#pontos" className="btn btn-ghost">
-              Ver pontos de coleta
+            <a href="#sobre" className="btn btn-ghost">
+              Conhecer o projeto
             </a>
           </div>
-          {stats.length > 0 && (
-            <div className="hero-stats">
-              {stats.map((item) => (
-                <div key={item.label} className="hero-stat">
-                  <b>{item.value}{item.suffix}</b>
-                  <span>{item.label}</span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
-        <div className="orbit">
-          <div className="orbit-center">Transforma<br />Ai</div>
-          {badges.map((badge) => (
-            <div key={badge.label} className={`badge ${badge.type}`}>
-              {badge.svg}
-              {badge.label}
-            </div>
-          ))}
+        <div className="hero-scroll" aria-hidden="true">
+          Role para conhecer
         </div>
       </div>
     </section>
@@ -47,8 +74,7 @@ function Hero({ stats, badges }) {
 }
 
 Hero.propTypes = {
-  stats: PropTypes.array.isRequired,
-  badges: PropTypes.array.isRequired,
+  videoUrl: PropTypes.string,
 };
 
 export default Hero;

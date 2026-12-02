@@ -2,11 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
-import Materials from './components/Materials.jsx';
+import Actions from './components/Actions.jsx';
 import Partners from './components/Partners.jsx';
-import Points from './components/Points.jsx';
 import Participate from './components/Participate.jsx';
-import Media from './components/Media.jsx';
 import Footer from './components/Footer.jsx';
 import data from './data.jsx';
 
@@ -47,9 +45,6 @@ function App() {
 
   return (
     <div className={bodyClass}>
-      <div className="trilha" aria-hidden="true">
-        <div className="trilha-fill" id="trilhaFill" style={{ height: '0%' }} />
-      </div>
       <Header
         navOpen={navOpen}
         onToggleNav={() => setNavOpen((value) => !value)}
@@ -57,12 +52,10 @@ function App() {
         menuItems={data.navLinks}
       />
       <main id="topo">
-        <Hero stats={data.heroStats} badges={data.badges} />
-        <About cards={data.aboutCards} />
-        <Materials materials={data.materials} />
+        <Hero videoUrl={data.heroVideoUrl} />
+        <About />
+        <Actions ways={data.waysToHelp} />
         <Partners partners={data.partners} />
-        <Points points={data.points} />
-        <Media actions={data.actions} />
         <Participate />
       </main>
       <Footer navLinks={data.navLinks} />

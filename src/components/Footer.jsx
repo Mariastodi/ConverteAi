@@ -11,7 +11,7 @@ function Footer({ navLinks }) {
               ConverteAí
             </div>
             <p>
-              Reciclagem que vira ação social. Cada tampinha, garrafa, latinha e lacre coletado fecha mais um elo dessa corrente.
+              Presença, solidariedade e cuidado que aproximam pessoas.
             </p>
           </div>
           <div>

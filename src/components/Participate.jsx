@@ -29,20 +29,20 @@ function Participate() {
     <section className="participe" id="participe">
       <div className="container">
         <div className="participe-info reveal">
-          <span className="eyebrow">Participe</span>
-          <h2>Quero fazer parte dessa corrente</h2>
+          <span className="eyebrow">Seu próximo passo</span>
+          <h2>Vamos encontrar um jeito que combine com você.</h2>
           <p>
-            Você pode ajudar de mais de um jeito: virando voluntário nas ações, doando itens que ainda estão em bom estado, ou nos contando que quer contribuir de outra forma. Preencha o formulário que a gente entra em contato.
+            Conte como gostaria de ajudar. A equipe recebe sua mensagem pelo WhatsApp e conversa com você sobre os próximos passos.
           </p>
           <ul>
             <li>
-              <span className="dot" /> Ser voluntário(a)
+              <span className="dot" /> Oferecendo seu tempo e presença
             </li>
             <li>
-              <span className="dot" /> Doação de roupas, kits de higiene e alimentos
+              <span className="dot" /> Compartilhando uma doação
             </li>
             <li>
-              <span className="dot" /> Parcerias institucionais e apoio logístico
+              <span className="dot" /> Criando uma parceria
             </li>
           </ul>
         </div>
@@ -80,15 +80,15 @@ function Participate() {
           </div>
 
           <div className="field">
-            <label htmlFor="mensagem">Conte um pouco mais (o que deseja doar, disponibilidade, etc.)</label>
-            <textarea id="mensagem" name="mensagem" placeholder="Ex: tenho roupas de inverno e um kit de higiene para doar" />
+            <label htmlFor="mensagem">Conte um pouco mais</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Sua disponibilidade, ideia ou forma de contribuir" />
           </div>
 
           <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-            Enviar
+            Continuar pelo WhatsApp
           </button>
           <p className={`form-msg${submitted ? ' show' : ''}`}>
-            Recebemos sua mensagem! Em breve alguém da equipe entra em contato. 💛
+            O WhatsApp foi aberto com a sua mensagem pronta.
           </p>
         </form>
       </div>

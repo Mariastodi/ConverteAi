@@ -6,20 +6,26 @@ function Partners({ partners }) {
       <div className="container">
         <div className="section-head reveal">
           <span className="eyebrow">Parceiros</span>
-          <h2>Quem caminha junto com a gente</h2>
+          <h2>A solidariedade cresce quando a gente faz junto.</h2>
           <p>
-            Empresas, cooperativas e coletivos que apoiam o ConverteAí com espaço, transporte, divulgação ou compra dos materiais coletados.
+            Conheça quem apoia essa rede e ajuda boas iniciativas a chegarem mais longe.
           </p>
         </div>
         <div className="parceiros-grid reveal-stagger">
           {partners.map((partner) => (
-            <div key={partner.name} className="parceiro-card">
-              <div className="parceiro-avatar" style={{ background: partner.color }}>
-                {partner.initials}
-              </div>
+            <a
+              key={partner.name}
+              className="parceiro-card"
+              href={partner.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Instagram de ${partner.name}, ${partner.handle} (abre em nova aba)`}
+            >
+              <img className="parceiro-logo" src={partner.logo} alt={`Logo ${partner.name}`} />
               <h4>{partner.name}</h4>
-              <span>{partner.role}</span>
-            </div>
+              <span>{partner.handle}</span>
+              <span className="parceiro-link">Ver Instagram <span aria-hidden="true">↗</span></span>
+            </a>
           ))}
         </div>
       </div>

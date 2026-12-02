@@ -21,7 +21,7 @@ function Header({ navOpen, onToggleNav, scrolled, menuItems }) {
 
         <div className="nav-cta">
           <a href="#participe" className="btn btn-outline">
-            Quero ajudar
+            Fazer parte
           </a>
           <button className="hamb" id="hambBtn" aria-label="Abrir menu" aria-expanded={navOpen} onClick={onToggleNav}>
             <span />
