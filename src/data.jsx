@@ -3,6 +3,7 @@ const data = {
   navLinks: [
     { label: 'Sobre', href: '#sobre' },
     { label: 'Como participar', href: '#acoes' },
+    { label: 'Doar', href: '#doacoes' },
     { label: 'Parceiros', href: '#parceiros' },
     { label: 'Contato', href: '#participe' },
   ],
@@ -41,6 +42,12 @@ const data = {
       handle: '@artfyshop',
       href: 'https://www.instagram.com/artfyshop/',
       logo: '/partners/artfy.jpg',
+    },
+    {
+      name: 'Lembre-se Momentos',
+      handle: '@lembrese.momentos',
+      href: 'https://www.instagram.com/lembrese.momentos/',
+      logo: '/partners/lembrese-momentos.jpg',
     },
   ],
 };

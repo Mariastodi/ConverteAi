@@ -3,6 +3,7 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
 import Actions from './components/Actions.jsx';
+import Donation from './components/Donation.jsx';
 import Partners from './components/Partners.jsx';
 import Participate from './components/Participate.jsx';
 import Footer from './components/Footer.jsx';
@@ -55,6 +56,7 @@ function App() {
         <Hero videoUrl={data.heroVideoUrl} />
         <About />
         <Actions ways={data.waysToHelp} />
+        <Donation />
         <Partners partners={data.partners} />
         <Participate />
       </main>

@@ -17,7 +17,7 @@ function Footer({ navLinks }) {
           <div>
             <h4>Navegação</h4>
             <ul>
-              {navLinks.slice(0, 4).map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <a href={link.href}>{link.label}</a>
                 </li>
