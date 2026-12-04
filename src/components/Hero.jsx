@@ -1,8 +1,29 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 
 function Hero({ videoUrl }) {
   const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.muted) {
+      video.muted = false;
+      video.volume = 1;
+      setIsMuted(false);
+    } else {
+      video.muted = true;
+      setIsMuted(true);
+    }
+
+    video.play().catch((error) => {
+      if (error.name !== 'AbortError') {
+        console.error('Não foi possível iniciar o vídeo do ConverteAí.', error);
+      }
+    });
+  };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -11,7 +32,9 @@ function Hero({ videoUrl }) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         video.play().catch((error) => {
-          console.error('Não foi possível iniciar o vídeo do ConverteAí.', error);
+          if (error.name !== 'AbortError') {
+            console.error('Não foi possível iniciar o vídeo do ConverteAí.', error);
+          }
         });
       } else {
         video.pause();
@@ -34,11 +57,10 @@ function Hero({ videoUrl }) {
             className="hero-video-frame"
             aria-label="Vídeo de apresentação do ConverteAí"
             autoPlay
-            muted
+            muted={isMuted}
             loop
             playsInline
-            controls
-            preload="metadata"
+            preload="auto"
           >
             <source src={videoUrl} type="video/mp4" />
             Seu navegador não consegue reproduzir este vídeo.
@@ -47,6 +69,25 @@ function Hero({ videoUrl }) {
           <div className="hero-video-placeholder" aria-hidden="true" />
         )}
       </div>
+      <button
+        type="button"
+        className="hero-sound-toggle"
+        onClick={toggleSound}
+        aria-label={isMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
+        aria-pressed={!isMuted}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4z" />
+          {isMuted ? (
+            <path d="m17 9 5 6m0-6-5 6" />
+          ) : (
+            <>
+              <path d="M16 9a5 5 0 0 1 0 6" />
+              <path d="M18.5 6.5a9 9 0 0 1 0 11" />
+            </>
+          )}
+        </svg>
+      </button>
       <div className="hero-container">
         <div className="hero-copy">
           <span className="hero-kicker">ConverteAí · cuidado em movimento</span>

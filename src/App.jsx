@@ -56,7 +56,7 @@ function App() {
         <Hero videoUrl={data.heroVideoUrl} />
         <About />
         <Actions ways={data.waysToHelp} />
-        <Donation />
+        <Donation pixKey={data.pixKey} event={data.donationEvent} />
         <Partners partners={data.partners} />
         <Participate />
       </main>

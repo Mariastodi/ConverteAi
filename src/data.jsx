@@ -1,5 +1,40 @@
 const data = {
-  heroVideoUrl: '/converteai.mp4',
+  heroVideoUrl: '/converteai.mp4?v=2',
+  pixKey: 'convertosocial@gmail.com',
+  donationEvent: {
+    dateTime: '2026-12-12',
+    deadlineLabel: 'Recebimento até',
+    month: 'Dezembro',
+    day: '12',
+    weekday: 'Sábado',
+    needs: [
+      {
+        title: 'Ventilador de parede',
+        description: 'Mais conforto e bem-estar para o espaço.',
+        image: '/items/ventilador-parede.jpg',
+      },
+      {
+        title: 'Berço',
+        description: 'Um lugar seguro e acolhedor para o bebê.',
+        image: '/items/berco-portatil.webp',
+      },
+      {
+        title: 'Cadeira de balanço para bebê',
+        description: 'Aconchego para os momentos de cuidado.',
+        image: '/items/cadeira-balanco-bebe.jpg',
+      },
+      {
+        title: 'Fórmula infantil Nestogeno 1 0 a 6 meses',
+        description: 'Para bebês de 0 a 6 meses.',
+        image: '/items/nestogeno-1-0-a-6-meses.webp',
+      },
+      {
+        title: 'Fórmula infantil Nestogeno 2 6 a 12 meses',
+        description: 'Para bebês de 6 a 12 meses.',
+        image: '/items/nestogeno-2-6-a-12-meses.jpg',
+      },
+    ],
+  },
   navLinks: [
     { label: 'Sobre', href: '#sobre' },
     { label: 'Como participar', href: '#acoes' },
