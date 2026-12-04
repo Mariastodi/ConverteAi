@@ -61,18 +61,6 @@ const data = {
   ],
   partners: [
     {
-      name: 'Caramelos',
-      handle: '@_carameloos',
-      href: 'https://www.instagram.com/_carameloos/',
-      logo: '/partners/caramelos.jpg',
-    },
-    {
-      name: 'Sabor Kente',
-      handle: '@saborkenteoficial',
-      href: 'https://www.instagram.com/saborkenteoficial/',
-      logo: '/partners/sabor-kente.jpg',
-    },
-    {
       name: 'Artfy',
       handle: '@artfyshop',
       href: 'https://www.instagram.com/artfyshop/',
