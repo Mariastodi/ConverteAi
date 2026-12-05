@@ -92,17 +92,17 @@ function Hero({ videoUrl }) {
         <div className="hero-copy">
           <span className="hero-kicker">ConverteAí · cuidado em movimento</span>
           <h1>
-            Quando a gente se une, o cuidado chega mais longe.
+            Juntos, fazemos o cuidado chegar mais longe.
           </h1>
           <p>
-            O ConverteAí conecta pessoas, ideias e iniciativas para transformar vontade de ajudar em presença e apoio na comunidade.
+            Mobilizamos doações e parcerias institucionais para apoiar a Casa do Menor São Miguel Arcanjo, em Fortaleza.
           </p>
           <div className="hero-cta">
-            <a href="#participe" className="btn btn-primary">
-              Quero fazer parte
+            <a href="#doacoes" className="btn btn-primary">
+              Contribuir com a campanha
             </a>
-            <a href="#sobre" className="btn btn-ghost">
-              Conhecer o projeto
+            <a href="#instituicao" className="btn btn-ghost">
+              Conhecer a Casa
             </a>
           </div>
         </div>

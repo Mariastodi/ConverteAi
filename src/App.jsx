@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
+import CasaDoMenor from './components/CasaDoMenor.jsx';
 import Actions from './components/Actions.jsx';
 import Donation from './components/Donation.jsx';
 import Partners from './components/Partners.jsx';
@@ -12,6 +13,7 @@ import data from './data.jsx';
 function App() {
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [participationType, setParticipationType] = useState('doacao');
 
   const handleScroll = () => setScrolled(window.scrollY > 10);
 
@@ -55,10 +57,17 @@ function App() {
       <main id="topo">
         <Hero videoUrl={data.heroVideoUrl} />
         <About />
-        <Actions ways={data.waysToHelp} />
+        <CasaDoMenor institution={data.institution} />
+        <Actions
+          ways={data.waysToHelp}
+          onPartnerClick={() => setParticipationType('parceiro')}
+        />
         <Donation pixKey={data.pixKey} event={data.donationEvent} />
         <Partners partners={data.partners} />
-        <Participate />
+        <Participate
+          selectedType={participationType}
+          onTypeChange={setParticipationType}
+        />
       </main>
       <Footer navLinks={data.navLinks} />
     </div>

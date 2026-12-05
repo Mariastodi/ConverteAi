@@ -6,9 +6,9 @@ function Partners({ partners }) {
       <div className="container">
         <div className="section-head reveal">
           <span className="eyebrow">Parceiros</span>
-          <h2>A solidariedade cresce quando a gente faz junto.</h2>
+          <h2>Parcerias que ampliam o alcance da solidariedade.</h2>
           <p>
-            Conheça quem apoia essa rede e ajuda boas iniciativas a chegarem mais longe.
+            Iniciativas que se somam para fortalecer a campanha e fazer as doações chegarem mais longe.
           </p>
         </div>
         <div className="parceiros-grid reveal-stagger">
@@ -21,10 +21,15 @@ function Partners({ partners }) {
               rel="noreferrer"
               aria-label={`Instagram de ${partner.name}, ${partner.handle} (abre em nova aba)`}
             >
-              <img className="parceiro-logo" src={partner.logo} alt={`Logo ${partner.name}`} />
-              <h4>{partner.name}</h4>
-              <span>{partner.handle}</span>
-              <span className="parceiro-link">Ver Instagram <span aria-hidden="true">↗</span></span>
+              <div className="parceiro-card-top">
+                <span className="parceiro-logo-wrap">
+                  <img className="parceiro-logo" src={partner.logo} alt={`Logo ${partner.name}`} />
+                </span>
+              </div>
+              <div className="parceiro-card-info">
+                <h3>{partner.name}</h3>
+              </div>
+              <span className="parceiro-link">Conheça o parceiro</span>
             </a>
           ))}
         </div>

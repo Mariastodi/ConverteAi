@@ -23,9 +23,9 @@ function Donation({ pixKey, event }) {
             <span className="eyebrow">Doações até 12 de dezembro</span>
             <h2>Vamos levar mais conforto e cuidado para quem precisa.</h2>
             <p>
-              Estamos recebendo doações até 12/12 para nossa próxima ação
-              solidária. Você pode doar um dos materiais abaixo ou contribuir
-              com qualquer valor via PIX.
+              Estamos recebendo doações até 12 de dezembro para apoiar a Casa
+              do Menor São Miguel Arcanjo. Você pode doar um dos materiais
+              abaixo ou contribuir com qualquer valor via PIX.
             </p>
           </div>
           <div className="pix-card reveal">
@@ -78,8 +78,14 @@ function Donation({ pixKey, event }) {
             <div className="donation-needs-grid">
               {event.needs.map((item) => (
                 <article className="donation-need-card" key={item.title}>
-                  <div className="donation-need-image">
-                    <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                  <div className="donation-need-image-frame">
+                    <img
+                      className={`donation-need-image${item.imageZoom ? ' donation-need-image--zoom' : ''}`}
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
@@ -105,6 +111,7 @@ Donation.propTypes = {
       title: PropTypes.string.isRequired,
       description: PropTypes.string.isRequired,
       image: PropTypes.string.isRequired,
+      imageZoom: PropTypes.bool,
     })).isRequired,
   }).isRequired,
 };

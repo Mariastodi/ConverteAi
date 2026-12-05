@@ -4,12 +4,12 @@ function About() {
       <div className="container">
         <div className="sobre-text reveal">
           <span className="eyebrow">Por que fazemos</span>
-          <h2>Um encontro pode mudar o rumo de uma iniciativa local.</h2>
+          <h2>Doações e parcerias transformam cuidado em ação.</h2>
           <p>
-            Quando pessoas se aproximam, boas ideias ganham apoio e o cuidado chega a quem precisa.
+            Nesta campanha, cada contribuição ajuda a levar itens prioritários à Casa do Menor São Miguel Arcanjo, em Fortaleza.
           </p>
           <p>
-            O ConverteAí reúne voluntários, doações e parceiros para fortalecer ações locais. Você pode contribuir com seu tempo, uma habilidade, recursos ou uma ideia.
+            Empresas, coletivos e pessoas podem fortalecer essa corrente com doações ou parcerias institucionais.
           </p>
         </div>
         <aside className="sobre-art reveal">
